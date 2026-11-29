@@ -8061,6 +8061,7 @@ that ends part-way through a period leaves a slot that the next job uses.</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3.-The-fast-calculation-against-the-definition">3. The fast calculation against the definition<a class="anchor-link" href="#3.-The-fast-calculation-against-the-definition">¶</a></h2><p><code>shapley_opt_div</code> is the dynamic program of Section 6, in $O(n^3k)$ operations. <code>brute_shapley</code> applies
 the definition over all $2^n$ coalitions, which is only possible for small $n$.</p>
+<p>These are the 400 problems of Section 6.1 of the paper; the paper rounds the result to $7 \times 10^{-14}$.</p>
 </div>
 </div>
 </div>
@@ -8073,14 +8074,14 @@ the definition over all $2^n$ coalitions, which is only possible for small $n$.<
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
-<span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>   <span class="c1"># same seed and draws as `python src/shapdp.py` (Section 6.1 of the paper)</span>
 <span class="n">worst</span> <span class="o">=</span> <span class="mf">0.0</span>
-<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">):</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">400</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
     <span class="n">k_</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">])</span>
     <span class="n">l_</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">k_</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
     <span class="n">worst</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">worst</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">shapley_opt_div</span><span class="p">(</span><span class="n">l_</span><span class="p">,</span> <span class="n">k_</span><span class="p">)</span> <span class="o">-</span> <span class="n">brute_shapley</span><span class="p">(</span><span class="n">l_</span><span class="p">,</span> <span class="n">k_</span><span class="p">)))))</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Largest difference over 200 random problems: </span><span class="si">{</span><span class="n">worst</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Largest difference over 400 random problems with up to 11 agents: </span><span class="si">{</span><span class="n">worst</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8093,7 +8094,7 @@ the definition over all $2^n$ coalitions, which is only possible for small $n$.<
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Largest difference over 200 random problems: 5.0e-14
+<pre>Largest difference over 400 random problems with up to 11 agents: 6.8e-14
 </pre>
 </div>
 </div>
