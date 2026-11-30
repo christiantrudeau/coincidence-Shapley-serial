@@ -3,6 +3,7 @@
 [![Checks](https://github.com/christiantrudeau/coincidence-Shapley-serial/actions/workflows/checks.yml/badge.svg)](https://github.com/christiantrudeau/coincidence-Shapley-serial/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/christiantrudeau/coincidence-Shapley-serial/blob/main/notebook/reproduce_results.ipynb)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24667705.svg)](https://doi.org/10.5281/zenodo.24667705)
 
 Code, data and tests for the numerical study (Section 6) of "On the (non-)coincidence of the serial
 and Shapley solutions in multi-server queueing and scheduling problems", by Sreoshi Banerjee and
@@ -131,3 +132,7 @@ research assistant at the University of Windsor.
 
 See [`CITATION.cff`](CITATION.cff), or use the **Cite this repository** button on this page. Please also
 cite the paper.
+
+Every release is archived on Zenodo. The DOI [10.5281/zenodo.24667705](https://doi.org/10.5281/zenodo.24667705)
+always points to the latest version; version 1.0.0 has its own DOI,
+[10.5281/zenodo.24667706](https://doi.org/10.5281/zenodo.24667706).
