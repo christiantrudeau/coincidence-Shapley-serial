@@ -10,6 +10,9 @@ authors:
   - family-names: Arias Rodas
     given-names: Miguel Geovanny
     orcid: "https://orcid.org/0000-0001-5346-0770"
+version: "1.0.0"
+date-released: "2026-11-29"
+abstract: "Code, data and tests for the numerical study (Section 6) of 'On the (non-)coincidence of the serial and Shapley solutions in multi-server queueing and scheduling problems', by Sreoshi Banerjee and Christian Trudeau. The study compares the two rules on 78,480 simulated scheduling problems with discretely divisible jobs. It uses a dynamic program that computes the exact Shapley value in O(n^3 k) operations."
 license: MIT
 repository-code: "https://github.com/christiantrudeau/coincidence-Shapley-serial"
 keywords:
